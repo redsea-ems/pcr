@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تقرير رعاية المريض</title></head>
+<body style="font-family:Tahoma,sans-serif;padding:24px"><p id="ld">جاري تحميل النموذج…</p>
+<script>
+(function(){
+var BASE='EMS-PCR.html';
+var HEAD='<link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PCR"><meta name="theme-color" content="#c0392b">';
+function rep(h,a,b){return h.indexOf(a)<0?h:h.replace(a,function(){return b})}
+fetch(BASE).then(function(r){if(!r.ok)throw new Error('load');return r.text()}).then(function(h){
+  h=rep(h,'<title>',HEAD+'<title>');
+  document.open();document.write(h);document.close();
+}).catch(function(){document.getElementById('ld').textContent='تعذر تحميل النموذج. تأكد من الاتصال وافتح الصفحة مرة ثانية.'});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
+})();
+</script></body></html>
